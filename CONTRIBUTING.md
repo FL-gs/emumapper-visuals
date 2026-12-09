@@ -1,8 +1,18 @@
 # Adding a visual
 
-Thanks for helping. Each addition is a pull request that changes `catalog.json` and adds one picture per colour. A check runs on every pull request; the maintainer then looks at the picture and accepts it or not.
+Thanks for helping.
 
-## 1. The picture
+## The easy way: the form
+
+1. Open [a new issue with the **New controller picture** form](../../issues/new?template=new-visual.yml).
+2. Fill in the brand, the model and the colour, and drop your picture (PNG or WebP, background removed).
+3. Send it. The picture is converted, named, its colours and translations are found, and a pull request is opened for review. If something is wrong, a comment on your issue says what to fix.
+
+## By hand, with a pull request
+
+For people used to GitHub. A pull request changes `catalog.json` and adds one picture per colour. A check runs on every pull request; the maintainer then looks at the picture and accepts it or not.
+
+### 1. The picture
 
 - **WebP**, **transparent background**
 - Controller seen **from the front**, centred, with little empty space around it
@@ -11,7 +21,7 @@ Thanks for helping. Each addition is a pull request that changes `catalog.json` 
 
 Save it as `images/<brand>/<model>_<colour>.webp`, all lowercase with `_` instead of spaces, for example `images/8bitdo/ultimate_2c_mint.webp`.
 
-## 2. The catalogue
+### 2. The catalogue
 
 **New colour of a model already listed:** add an entry to its `colours`.
 
@@ -21,7 +31,7 @@ Save it as `images/<brand>/<model>_<colour>.webp`, all lowercase with `_` instea
 
 Fill in `name` at least in English (`en`), and in other languages if you can. Put your GitHub name in `author`, and where the picture comes from in `source` (a link or a short text).
 
-## 3. How EmuMapper recognises the controller
+### 3. How EmuMapper recognises the controller
 
 Give at least one of these in `match`.
 
@@ -31,11 +41,11 @@ Give at least one of these in `match`.
 
 **Its name (`names`).** A part of the name Android shows for the controller, in lowercase. EmuMapper shows this name under "Player 1". Pick a part that is specific to the model: `8bitdo ultimate 2c`, not just `8bitdo`.
 
-## 4. Replacing a picture
+### 4. Replacing a picture
 
 Keep the colour `id`, replace the file, and raise its `revision` by one. A published colour is never removed or renamed.
 
-## 5. Check before sending (optional)
+### 5. Check before sending (optional)
 
 ```
 pip install pillow

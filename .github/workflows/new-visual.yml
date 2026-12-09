@@ -1,0 +1,94 @@
+name: New visual from the form
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: visual-issue-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: startsWith(github.event.issue.title, '[Visual]') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      OUT: ${{ runner.temp }}/visual
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pillow
+
+      - name: Build the picture and the catalogue entry
+        id: build
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: python scripts/from_issue.py --out "$OUT"
+
+      - name: Tell what to fix
+        if: failure() && steps.build.outcome == 'failure'
+        run: |
+          if [ -f "$OUT/comment.md" ]; then
+            gh issue comment "$ISSUE" --body-file "$OUT/comment.md"
+          fi
+
+      - name: Check
+        run: python scripts/validate.py
+
+      - name: Publish the preview
+        id: preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin previews:refs/remotes/origin/previews 2>/dev/null; then
+            git worktree add -B previews ../previews origin/previews
+          else
+            git worktree add --orphan -b previews ../previews
+          fi
+          cp "$OUT/preview.png" "../previews/issue-$ISSUE.png"
+          git -C ../previews add "issue-$ISSUE.png"
+          git -C ../previews commit -m "Preview for issue $ISSUE"
+          git -C ../previews push origin previews
+          echo "sha=$(git -C ../previews rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        run: |
+          branch="visual/issue-$ISSUE"
+          url="https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.preview.outputs.sha }}/issue-$ISSUE.png"
+          {
+            echo "From the form in #$ISSUE."
+            echo
+            echo "![preview]($url)"
+            echo
+            cat "$OUT/pr.md"
+            echo
+            echo "Closes #$ISSUE"
+          } > "$OUT/body.md"
+
+          git checkout -B "$branch"
+          git add catalog.json images
+          git commit -m "$(cat "$OUT/title.txt")"
+          git push -f origin "$branch"
+
+          number=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')
+          if [ -z "$number" ]; then
+            link=$(gh pr create --head "$branch" --base main --title "$(cat "$OUT/title.txt")" --body-file "$OUT/body.md")
+            gh issue comment "$ISSUE" --body "Thanks! Your picture is ready for review: $link"
+          else
+            gh pr edit "$number" --title "$(cat "$OUT/title.txt")" --body-file "$OUT/body.md"
+            gh issue comment "$ISSUE" --body "Updated: #$number"
+          fi
