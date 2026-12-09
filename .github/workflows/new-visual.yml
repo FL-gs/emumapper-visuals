@@ -20,7 +20,6 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       ISSUE: ${{ github.event.issue.number }}
-      OUT: ${{ runner.temp }}/visual
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +30,8 @@ jobs:
           python-version: "3.12"
 
       - run: pip install pillow
+
+      - run: echo "OUT=$RUNNER_TEMP/visual" >> "$GITHUB_ENV"
 
       - name: Build the picture and the catalogue entry
         id: build
