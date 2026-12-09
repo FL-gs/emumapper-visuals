@@ -11,21 +11,21 @@ body:
     id: brand
     attributes:
       label: Brand
-      placeholder: 8BitDo
+      placeholder: "e.g. 8BitDo"
     validations:
       required: true
   - type: input
     id: model
     attributes:
       label: Model
-      placeholder: Ultimate 2C
+      placeholder: "e.g. Ultimate 2C"
     validations:
       required: true
   - type: input
     id: colour
     attributes:
       label: Colour
-      placeholder: Pink
+      placeholder: "e.g. Pink"
     validations:
       required: true
   - type: textarea
@@ -40,13 +40,13 @@ body:
     attributes:
       label: Name shown in EmuMapper
       description: The name EmuMapper shows under "Player 1" when the controller is on. Helps EmuMapper recognise it.
-      placeholder: 8BitDo Ultimate 2C Wireless
+      placeholder: "e.g. 8BitDo Ultimate 2C Wireless"
   - type: input
     id: controller-id
     attributes:
       label: Controller id
       description: Optional. Vendor and product numbers, like 2dc8:301b.
-      placeholder: 2dc8:301b
+      placeholder: "e.g. 2dc8:301b"
   - type: input
     id: source
     attributes:
