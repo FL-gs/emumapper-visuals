@@ -237,6 +237,9 @@ def dump(catalogue):
 
 def add_to_catalogue(catalogue, brand, model_name, colour, android_name, ids, author, source, swatch):
     models = catalogue["models"]
+    known_brand = next((m["brand"] for m in models if tidy(m["brand"]).lower() == brand.lower()), None)
+    if known_brand:
+        brand = known_brand
     existing = next((m for m in models
                      if m.get("type") == "controller"
                      and tidy(m["brand"]).lower() == brand.lower()
