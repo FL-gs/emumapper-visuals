@@ -124,6 +124,16 @@
       "colours": [
         { "id": "pocket_6_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/retroid/pocket_6_black.webp", "author": "EmuMapper" }
       ]
+    },
+    {
+      "id": "nintendo_switch_pro",
+      "type": "controller",
+      "brand": "Nintendo",
+      "model": "Switch Pro",
+      "match": { "names": ["nintendo switch pro controller"], "ids": ["057e:2009"] },
+      "colours": [
+        { "id": "switch_pro_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#3E4245", "#82888C"], "image": "images/nintendo/switch_pro_black.webp", "author": "FL-gs" }
+      ]
     }
   ]
 }
