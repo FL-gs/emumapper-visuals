@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "id": "8bitdo_ultimate_2c",
+      "type": "controller",
+      "brand": "8BitDo",
+      "model": "Ultimate 2C",
+      "match": { "names": ["8bitdo ultimate 2c"], "ids": ["2dc8:301b"] },
+      "defaultColour": "ultimate_2c_mint",
+      "colours": [
+        { "id": "ultimate_2c_white", "revision": 1, "name": { "en": "White", "fr": "Blanc" }, "swatches": ["#F2F3F6", "#1B1B1F"], "image": "images/8bitdo/ultimate_2c_white.webp", "author": "EmuMapper" },
+        { "id": "ultimate_2c_midnight", "revision": 1, "name": { "en": "Midnight blue", "fr": "Bleu nuit" }, "swatches": ["#55658F", "#1F3A70"], "image": "images/8bitdo/ultimate_2c_midnight.webp", "author": "EmuMapper" },
+        { "id": "ultimate_2c_mint", "revision": 1, "name": { "en": "Mint", "fr": "Menthe" }, "swatches": ["#CDEFE3", "#F0655A"], "image": "images/8bitdo/ultimate_2c_mint.webp", "author": "EmuMapper" },
+        { "id": "ultimate_2c_lilac", "revision": 1, "name": { "en": "Lilac", "fr": "Lilas" }, "swatches": ["#D6C8F8", "#A98FEA"], "image": "images/8bitdo/ultimate_2c_lilac.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "8bitdo_ultimate",
+      "type": "controller",
+      "brand": "8BitDo",
+      "model": "Ultimate",
+      "match": { "names": ["8bitdo ultimate"], "ids": [] },
+      "colours": [
+        { "id": "ultimate_white", "revision": 1, "name": { "en": "White", "fr": "Blanc" }, "swatches": ["#F2F3F6", "#1B1B1F"], "image": "images/8bitdo/ultimate_white.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "8bitdo_sn30_pro",
+      "type": "controller",
+      "brand": "8BitDo",
+      "model": "SN30 Pro",
+      "match": { "names": ["8bitdo sn30 pro"], "ids": [] },
+      "colours": [
+        { "id": "sn30_pro_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#4A4A4E", "#58D66F"], "image": "images/8bitdo/sn30_pro_black.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "8bitdo_ngc_modkit",
+      "type": "controller",
+      "brand": "8BitDo",
+      "model": "NGC Modkit",
+      "match": { "names": ["8bitdo ngc"], "ids": [] },
+      "colours": [
+        { "id": "ngc_modkit_indigo", "revision": 1, "name": { "en": "Indigo", "fr": "Indigo" }, "swatches": ["#4B3FA8", "#FFC928"], "image": "images/8bitdo/ngc_modkit_indigo.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "nyxi_warrior",
+      "type": "controller",
+      "brand": "NYXI",
+      "model": "Warrior",
+      "match": { "names": ["nyxi warrior"], "ids": [] },
+      "colours": [
+        { "id": "nyxi_warrior_purple", "revision": 1, "name": { "en": "Purple", "fr": "Violet" }, "swatches": ["#5B4BC4", "#2FB5A0"], "image": "images/nyxi/warrior_purple.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "xbox_elite_series_2",
+      "type": "controller",
+      "brand": "Xbox",
+      "model": "Elite Series 2",
+      "match": { "names": ["xbox"], "ids": [] },
+      "colours": [
+        { "id": "elite_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#2B2D32", "#B5BAC2"], "image": "images/xbox/elite_series_2_black.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "playstation_dualsense",
+      "type": "controller",
+      "brand": "PlayStation",
+      "model": "DualSense",
+      "match": { "names": ["dualsense"], "ids": [] },
+      "colours": [
+        { "id": "dualsense_white", "revision": 1, "name": { "en": "White", "fr": "Blanc" }, "swatches": ["#EEF0F6", "#1C2030"], "image": "images/playstation/dualsense_white.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "nintendo_gamecube",
+      "type": "controller",
+      "brand": "Nintendo",
+      "model": "GameCube",
+      "match": { "names": [], "ids": [] },
+      "colours": [
+        { "id": "gamecube_indigo", "revision": 1, "name": { "en": "Indigo", "fr": "Indigo" }, "swatches": ["#5B4BC4", "#FFC928"], "image": "images/nintendo/gamecube_indigo.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "ayn_odin_2_portal",
+      "type": "console",
+      "brand": "AYN",
+      "model": "Odin 2 Portal",
+      "match": { "device": { "manufacturer": "ayn", "models": ["odin2 portal"] } },
+      "colours": [
+        { "id": "odin_2_portal_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/ayn/odin_2_portal_black.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "ayn_odin_3",
+      "type": "console",
+      "brand": "AYN",
+      "model": "Odin 3",
+      "match": { "device": { "manufacturer": "ayn", "models": ["odin3", "odin 3"] } },
+      "colours": [
+        { "id": "odin_3_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/ayn/odin_3_black.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "retroid_pocket_5",
+      "type": "console",
+      "brand": "Retroid",
+      "model": "Pocket 5",
+      "match": { "device": { "manufacturer": "retroid", "models": ["rp5", "pocket 5"] } },
+      "colours": [
+        { "id": "pocket_5_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/retroid/pocket_5_black.webp", "author": "EmuMapper" }
+      ]
+    },
+    {
+      "id": "retroid_pocket_6",
+      "type": "console",
+      "brand": "Retroid",
+      "model": "Pocket 6",
+      "match": { "device": { "manufacturer": "retroid", "models": ["rp6", "pocket 6"] } },
+      "colours": [
+        { "id": "pocket_6_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/retroid/pocket_6_black.webp", "author": "EmuMapper" }
+      ]
+    }
+  ]
+}
