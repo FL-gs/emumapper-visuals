@@ -124,6 +124,16 @@
       "colours": [
         { "id": "pocket_6_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/retroid/pocket_6_black.webp", "author": "EmuMapper" }
       ]
+    },
+    {
+      "id": "8bitdo_pro_controller",
+      "type": "controller",
+      "brand": "8bitdo",
+      "model": "Pro controller",
+      "match": { "names": [], "ids": [] },
+      "colours": [
+        { "id": "pro_controller_pink", "revision": 1, "name": { "en": "Pink", "fr": "Rose" }, "swatches": ["#CF718C", "#702D43"], "image": "images/8bitdo/pro_controller_pink.webp", "author": "FL-gs" }
+      ]
     }
   ]
 }
