@@ -14,7 +14,8 @@
         { "id": "ultimate_2c_midnight", "revision": 2, "name": { "en": "Midnight blue", "fr": "Bleu nuit" }, "swatches": ["#55658F", "#1F3A70"], "image": "images/8bitdo/ultimate_2c_midnight.webp", "author": "EmuMapper" },
         { "id": "ultimate_2c_mint", "revision": 1, "name": { "en": "Mint", "fr": "Menthe" }, "swatches": ["#CDEFE3", "#F0655A"], "image": "images/8bitdo/ultimate_2c_mint.webp", "author": "EmuMapper" },
         { "id": "ultimate_2c_lilac", "revision": 1, "name": { "en": "Lilac", "fr": "Lilas" }, "swatches": ["#D6C8F8", "#A98FEA"], "image": "images/8bitdo/ultimate_2c_lilac.webp", "author": "EmuMapper" },
-        { "id": "ultimate_2c_green", "revision": 1, "name": { "en": "Green", "fr": "Vert" }, "swatches": ["#C9DAC9", "#5B7A64"], "image": "images/8bitdo/ultimate_2c_green.webp", "author": "FL-gs" }
+        { "id": "ultimate_2c_green", "revision": 1, "name": { "en": "Green", "fr": "Vert" }, "swatches": ["#C9DAC9", "#5B7A64"], "image": "images/8bitdo/ultimate_2c_green.webp", "author": "FL-gs" },
+        { "id": "ultimate_2c_peach", "revision": 1, "name": { "en": "Peach", "fr": "Pêche" }, "swatches": ["#FFBEB0", "#FFF2CB"], "image": "images/8bitdo/ultimate_2c_peach.webp", "author": "FL-gs" }
       ]
     },
     {
