@@ -1,0 +1,85 @@
+name: Show replaced pictures
+
+on:
+  workflow_run:
+    workflows: [Check visuals]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: replaced-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  show:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pillow
+
+      - name: Find the pull request
+        id: pr
+        run: |
+          number=$(gh pr list --state open --limit 100 --json number,headRefOid \
+            --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number" | head -1)
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Draw the pictures side by side
+        id: draw
+        if: steps.pr.outputs.number != ''
+        run: |
+          git fetch -q "https://github.com/$HEAD_REPO.git" "$HEAD_SHA"
+          set +e
+          python scripts/replaced_preview.py --base origin/main --head "$HEAD_SHA" --out "$RUNNER_TEMP/replaced"
+          code=$?
+          set -e
+          if [ "$code" = 2 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          exit "$code"
+
+      - name: Publish the picture
+        id: publish
+        if: steps.pr.outputs.number != '' && steps.draw.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin previews:refs/remotes/origin/previews
+          git worktree add -B previews ../previews origin/previews
+          name="replaced-${HEAD_SHA:0:12}.png"
+          cp "$RUNNER_TEMP/replaced/replaced.png" "../previews/$name"
+          git -C ../previews add "$name"
+          git -C ../previews commit -q -m "Replaced pictures for pull request ${{ steps.pr.outputs.number }}" || true
+          git -C ../previews push -q origin previews
+          echo "url=https://raw.githubusercontent.com/${{ github.repository }}/$(git -C ../previews rev-parse HEAD)/$name" >> "$GITHUB_OUTPUT"
+
+      - name: Comment on the pull request
+        if: steps.pr.outputs.number != '' && steps.draw.outputs.skip != 'true'
+        run: |
+          body="$RUNNER_TEMP/replaced/body.md"
+          {
+            echo "<!-- replaced-pictures -->"
+            sed "s|IMAGE_URL|${{ steps.publish.outputs.url }}|" "$RUNNER_TEMP/replaced/comment.md"
+          } > "$body"
+          number=${{ steps.pr.outputs.number }}
+          id=$(gh api "repos/${{ github.repository }}/issues/$number/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- replaced-pictures -->")) | .id' | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -F body=@"$body" > /dev/null
+          else
+            gh pr comment "$number" --body-file "$body"
+          fi

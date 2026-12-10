@@ -49,6 +49,8 @@ Give at least one of these in `match`.
 
 Upload the new picture with the same file name, in a new branch, and open a pull request. Nothing to change in `catalog.json`: once it is merged, the colour's `revision` is raised so devices download the new picture. The [helper tool](https://fl-gs.github.io/emumapper-visuals/) can prepare the file: drop the picture, type the brand, model and colour, and use the download button.
 
+The pull request then gets a comment with the published picture next to the new one: check it is the right controller.
+
 A published colour is never removed or renamed.
 
 ### 5. Check before sending (optional)
