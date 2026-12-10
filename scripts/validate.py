@@ -134,6 +134,11 @@ def check_model(root, model, index, model_ids, colour_ids, device_ids, names, us
         if not isinstance(device, dict) or not text(device.get("manufacturer")) or not strings(device.get("models")) \
                 or not device.get("models"):
             error(where, "match.device needs a manufacturer and a list of models")
+        built_in = match.get("builtIn", [])
+        if not isinstance(built_in, list) or not all(
+                isinstance(b, dict) and isinstance(b.get("id"), str) and DEVICE_ID.match(b["id"])
+                and text(b.get("name")) for b in built_in):
+            error(where, 'match.builtIn must be a list like {"id": "2020:0112", "name": "Xbox Wireless Controller"}')
 
     colours = model.get("colours")
     if not isinstance(colours, list) or not colours:

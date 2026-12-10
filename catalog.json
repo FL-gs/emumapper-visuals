@@ -82,7 +82,7 @@
       "type": "console",
       "brand": "AYN",
       "model": "Odin 2 Portal",
-      "match": { "device": { "manufacturer": "ayn", "models": ["odin2 portal"] } },
+      "match": { "device": { "manufacturer": "ayn", "models": ["odin2 portal"] }, "builtIn": [{ "id": "2020:0112", "name": "Xbox Wireless Controller" }, { "id": "2020:0111", "name": "Odin Controller" }] },
       "colours": [
         { "id": "odin_2_portal_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/ayn/odin_2_portal_black.webp", "author": "EmuMapper" }
       ]
@@ -102,7 +102,7 @@
       "type": "console",
       "brand": "Retroid",
       "model": "Pocket 5",
-      "match": { "device": { "manufacturer": "retroid", "models": ["rp5", "pocket 5"] } },
+      "match": { "device": { "manufacturer": "retroid", "models": ["rp5", "pocket 5"] }, "builtIn": [{ "id": "2022:3001", "name": "Retroid Pocket Controller" }, { "id": "2022:3002", "name": "Xbox Wireless Controller" }] },
       "colours": [
         { "id": "pocket_5_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/retroid/pocket_5_black.webp", "author": "EmuMapper" }
       ]

@@ -46,6 +46,7 @@ A **model** is one controller or console (8BitDo Ultimate 2C). Each model has on
 | `match.ids` | `vendor:product` ids of the controller, in lowercase hex. The most reliable way to recognise it. |
 | `match.names` | Parts of the name Android gives the controller, in lowercase. Used when no id matches; the longest match wins. |
 | `match.device` | Consoles only: maker and model of the device (`Build.MANUFACTURER`, `Build.MODEL`). |
+| `match.builtIn` | Consoles only, optional: `vendor:product` id and Android name of the built-in controls, one per controller style. Both must match for EmuMapper to recognise them on first launch. |
 | `defaultColour` | Colour shown until the player picks one. The first colour if left out. |
 | `revision` | Raised by one each time the picture of a colour is replaced, so devices download it again. Raised automatically after the merge. |
 | `swatches` | Two colours used for the round colour button in the app. |
