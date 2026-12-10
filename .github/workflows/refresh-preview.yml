@@ -1,24 +1,25 @@
 name: Refresh the visual preview
 
 on:
-  push:
-    branches:
-      - "visual/issue-*"
+  pull_request_target:
+    types: [synchronize]
+    branches: [main]
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: refresh-${{ github.ref_name }}
+  group: refresh-${{ github.head_ref }}
   cancel-in-progress: true
 
 jobs:
   refresh:
+    if: startsWith(github.head_ref, 'visual/issue-') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      BRANCH: ${{ github.ref_name }}
+      BRANCH: ${{ github.head_ref }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +37,8 @@ jobs:
           echo "OUT=$RUNNER_TEMP/refresh" >> "$GITHUB_ENV"
           echo "ISSUE=${BRANCH#visual/issue-}" >> "$GITHUB_ENV"
           git show origin/main:catalog.json > "$RUNNER_TEMP/base.json"
-          git checkout "origin/$BRANCH" -- catalog.json images
+          git fetch origin "$BRANCH"
+          git checkout FETCH_HEAD -- catalog.json images
 
       - name: Draw the preview again
         id: draw
