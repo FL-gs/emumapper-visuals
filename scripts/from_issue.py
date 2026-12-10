@@ -193,6 +193,12 @@ def swatches(image):
     return ["#%02X%02X%02X" % main, "#%02X%02X%02X" % tuple(accent)]
 
 
+def swatch_cell(swatches):
+    return " ".join(
+        f"![{s}](https://placehold.co/56x28/{s[1:]}/{s[1:]}.png) `{s}`" for s in swatches
+    )
+
+
 def swatch_strip(swatch, width, background):
     size = 120
     scale = 4
@@ -396,7 +402,7 @@ def main():
             f"| | |\n|---|---|\n"
             f"| Model | {brand} {model_name}{' (new)' if new_model else ''} |\n"
             f"| Colour | {names} |\n"
-            f"| Swatches | `{entry['swatches'][0]}` `{entry['swatches'][1]}` |\n"
+            f"| Swatches | {swatch_cell(entry['swatches'])} |\n"
             f"| Picture | `{entry['image']}` ({len(webp) // 1024} KB, {image.width}×{image.height}) |\n"
             f"| Author | @{author} |\n"
             + (f"| Source | {source} |\n" if source else "")

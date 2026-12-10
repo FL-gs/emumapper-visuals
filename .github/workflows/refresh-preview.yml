@@ -1,0 +1,80 @@
+name: Refresh the visual preview
+
+on:
+  push:
+    branches:
+      - "visual/issue-*"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pillow
+
+      - name: Take the catalogue and images of the pull request
+        run: |
+          echo "OUT=$RUNNER_TEMP/refresh" >> "$GITHUB_ENV"
+          echo "ISSUE=${BRANCH#visual/issue-}" >> "$GITHUB_ENV"
+          git show origin/main:catalog.json > "$RUNNER_TEMP/base.json"
+          git checkout "origin/$BRANCH" -- catalog.json images
+
+      - name: Draw the preview again
+        id: draw
+        run: |
+          set +e
+          python scripts/refresh_preview.py --base "$RUNNER_TEMP/base.json" --out "$OUT"
+          code=$?
+          set -e
+          if [ "$code" = 2 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          exit "$code"
+
+      - name: Publish the preview
+        id: preview
+        if: steps.draw.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin previews:refs/remotes/origin/previews
+          git worktree add -B previews ../previews origin/previews
+          cp "$OUT/preview.png" "../previews/issue-$ISSUE.png"
+          git -C ../previews add "issue-$ISSUE.png"
+          git -C ../previews commit -m "Preview for issue $ISSUE (edited)" || true
+          git -C ../previews push origin previews
+          echo "sha=$(git -C ../previews rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Update the pull request text
+        if: steps.draw.outputs.skip != 'true'
+        run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -z "$number" ]; then echo "No open pull request for $BRANCH"; exit 0; fi
+          url="https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.preview.outputs.sha }}/issue-$ISSUE.png"
+          {
+            echo "From the form in #$ISSUE."
+            echo
+            echo "![preview]($url)"
+            echo
+            cat "$OUT/pr.md"
+            echo
+            echo "Closes #$ISSUE"
+          } > "$OUT/body.md"
+          gh pr edit "$number" --body-file "$OUT/body.md"
