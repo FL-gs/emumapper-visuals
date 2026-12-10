@@ -47,10 +47,9 @@ A **model** is one controller or console (8BitDo Ultimate 2C). Each model has on
 | `match.names` | Parts of the name Android gives the controller, in lowercase. Used when no id matches; the longest match wins. |
 | `match.device` | Consoles only: maker and model of the device (`Build.MANUFACTURER`, `Build.MODEL`). |
 | `defaultColour` | Colour shown until the player picks one. The first colour if left out. |
-| `revision` | Raised by one each time the picture of a colour is replaced, so devices download it again. |
+| `revision` | Raised by one each time the picture of a colour is replaced, so devices download it again. Raised automatically after the merge. |
 | `swatches` | Two colours used for the round colour button in the app. |
 | `author` | Who added the picture. |
-| `source` | Where the picture comes from (a link or a short text). Optional. |
 
 A colour `id` never changes once it is published: players' choices are saved with it.
 

@@ -208,7 +208,7 @@ def check_against_base(root, catalog, base_root):
         new_image = os.path.join(root, new.get("image", ""))
         if os.path.isfile(old_image) and os.path.isfile(new_image) \
                 and digest(old_image) != digest(new_image) and new_revision == old_revision:
-            error(f"colour {colour_id}", "image changed, raise its revision")
+            warn(f"colour {colour_id}", "picture replaced, its revision is raised after the merge")
 
 
 def main():

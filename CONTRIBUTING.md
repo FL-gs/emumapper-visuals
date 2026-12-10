@@ -33,7 +33,7 @@ Save it as `images/<brand>/<model>_<colour>.webp`, all lowercase with `_` instea
 - model id: `<brand>_<model>`, e.g. `8bitdo_ultimate_2c`
 - colour id: `<model>_<colour>`, e.g. `ultimate_2c_mint`
 
-Fill in `name` at least in English (`en`), and in other languages if you can. Put your GitHub name in `author`, and where the picture comes from in `source` (a link or a short text).
+Fill in `name` at least in English (`en`), and in other languages if you can. Put your GitHub name in `author`.
 
 ### 3. How EmuMapper recognises the controller
 
@@ -47,7 +47,9 @@ Give at least one of these in `match`.
 
 ### 4. Replacing a picture
 
-Keep the colour `id`, replace the file, and raise its `revision` by one. A published colour is never removed or renamed.
+Upload the new picture with the same file name, in a new branch, and open a pull request. Nothing to change in `catalog.json`: once it is merged, the colour's `revision` is raised so devices download the new picture. The [helper tool](https://fl-gs.github.io/emumapper-visuals/) can prepare the file: drop the picture, type the brand, model and colour, and use the download button.
+
+A published colour is never removed or renamed.
 
 ### 5. Check before sending (optional)
 
