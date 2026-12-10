@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 3,
+  "version": 4,
   "models": [
     {
       "id": "8bitdo_ultimate_2c",
@@ -11,7 +11,7 @@
       "defaultColour": "ultimate_2c_mint",
       "colours": [
         { "id": "ultimate_2c_white", "revision": 1, "name": { "en": "White", "fr": "Blanc" }, "swatches": ["#F2F3F6", "#1B1B1F"], "image": "images/8bitdo/ultimate_2c_white.webp", "author": "EmuMapper" },
-        { "id": "ultimate_2c_midnight", "revision": 1, "name": { "en": "Midnight blue", "fr": "Bleu nuit" }, "swatches": ["#55658F", "#1F3A70"], "image": "images/8bitdo/ultimate_2c_midnight.webp", "author": "EmuMapper" },
+        { "id": "ultimate_2c_midnight", "revision": 2, "name": { "en": "Midnight blue", "fr": "Bleu nuit" }, "swatches": ["#55658F", "#1F3A70"], "image": "images/8bitdo/ultimate_2c_midnight.webp", "author": "EmuMapper" },
         { "id": "ultimate_2c_mint", "revision": 1, "name": { "en": "Mint", "fr": "Menthe" }, "swatches": ["#CDEFE3", "#F0655A"], "image": "images/8bitdo/ultimate_2c_mint.webp", "author": "EmuMapper" },
         { "id": "ultimate_2c_lilac", "revision": 1, "name": { "en": "Lilac", "fr": "Lilas" }, "swatches": ["#D6C8F8", "#A98FEA"], "image": "images/8bitdo/ultimate_2c_lilac.webp", "author": "EmuMapper" }
       ]
