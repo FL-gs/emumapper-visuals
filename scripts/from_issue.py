@@ -17,7 +17,7 @@ import sys
 import unicodedata
 import urllib.request
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOGUE = os.path.join(ROOT, "catalog.json")
@@ -193,7 +193,31 @@ def swatches(image):
     return ["#%02X%02X%02X" % main, "#%02X%02X%02X" % tuple(accent)]
 
 
-def preview(image, path):
+def swatch_strip(swatch, width, background):
+    size = 120
+    scale = 4
+    gap = 40
+    strip = Image.new("RGB", (width, size + gap * 2), background)
+    main, accent = (tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in swatch)
+
+    circle = Image.new("RGBA", (size * scale, size * scale), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(circle)
+    box = (0, 0, size * scale - 1, size * scale - 1)
+    draw.pieslice(box, 135, 315, fill=main)
+    draw.pieslice(box, 315, 135, fill=accent)
+    circle = circle.resize((size, size), Image.LANCZOS)
+
+    blocks = Image.new("RGBA", (size * 3, size), (0, 0, 0, 0))
+    blocks.paste(Image.new("RGB", (size * 2, size), main), (0, 0))
+    blocks.paste(Image.new("RGB", (size, size), accent), (size * 2, 0))
+
+    left = (width - (size + gap + size * 3)) // 2
+    strip.paste(circle, (left, gap), circle)
+    strip.paste(blocks, (left + size + gap, gap), blocks)
+    return strip
+
+
+def preview(image, path, swatch):
     pad = 40
     width = image.width + pad * 2
     height = image.height + pad * 2
@@ -202,7 +226,11 @@ def preview(image, path):
     sheet.paste(image, (pad, pad), image)
     sheet.paste(image, (width + pad, pad), image)
     sheet.thumbnail((1200, 600))
-    sheet.save(path, "PNG", optimize=True)
+    strip = swatch_strip(swatch, sheet.width, LIGHT)
+    full = Image.new("RGB", (sheet.width, sheet.height + strip.height), LIGHT)
+    full.paste(sheet, (0, 0))
+    full.paste(strip, (0, sheet.height))
+    full.save(path, "PNG", optimize=True)
 
 
 # ---------- catalogue ----------
@@ -358,7 +386,7 @@ def main():
         f.write(webp)
     with open(CATALOGUE, "w", encoding="utf-8", newline="\n") as f:
         f.write(dump(catalogue))
-    preview(image, os.path.join(args.out, "preview.png"))
+    preview(image, os.path.join(args.out, "preview.png"), entry["swatches"])
 
     names = ", ".join(f"{k}: {v}" for k, v in entry["name"].items())
     with open(os.path.join(args.out, "title.txt"), "w", encoding="utf-8") as f:
