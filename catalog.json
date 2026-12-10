@@ -76,16 +76,6 @@
       ]
     },
     {
-      "id": "nintendo_gamecube",
-      "type": "controller",
-      "brand": "Nintendo",
-      "model": "GameCube",
-      "match": { "names": [], "ids": [] },
-      "colours": [
-        { "id": "gamecube_indigo", "revision": 1, "name": { "en": "Indigo", "fr": "Indigo" }, "swatches": ["#5B4BC4", "#FFC928"], "image": "images/nintendo/gamecube_indigo.webp", "author": "EmuMapper" }
-      ]
-    },
-    {
       "id": "ayn_odin_2_portal",
       "type": "console",
       "brand": "AYN",
