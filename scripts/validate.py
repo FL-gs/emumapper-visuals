@@ -225,6 +225,9 @@ def main():
 
     if catalog.get("schema") != SCHEMA:
         error("catalog.json", f"schema must be {SCHEMA}")
+    version = catalog.get("version")
+    if not isinstance(version, int) or isinstance(version, bool) or version < 1:
+        error("catalog.json", "version must be a whole number of at least 1")
     models = catalog.get("models")
     if not isinstance(models, list):
         error("catalog.json", "models is missing")
@@ -240,6 +243,9 @@ def main():
 
     if args.base and os.path.isfile(os.path.join(args.base, "catalog.json")):
         check_against_base(args.root, catalog, args.base)
+        base_version = load(args.base).get("version")
+        if isinstance(version, int) and isinstance(base_version, int) and version < base_version:
+            error("catalog.json", f"version went down from {base_version} to {version}; leave it as it is, it is raised after the merge")
 
     in_actions = os.environ.get("GITHUB_ACTIONS") == "true"
     for message in warnings:

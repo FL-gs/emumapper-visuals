@@ -252,7 +252,10 @@ def inline(value):
 
 
 def dump(catalogue):
-    lines = ["{", f'  "schema": {catalogue["schema"]},', '  "models": [']
+    lines = ["{", f'  "schema": {catalogue["schema"]},']
+    if "version" in catalogue:
+        lines.append(f'  "version": {catalogue["version"]},')
+    lines.append('  "models": [')
     models = catalogue["models"]
     for index, model in enumerate(models):
         lines.append("    {")

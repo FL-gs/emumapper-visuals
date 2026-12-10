@@ -1,0 +1,45 @@
+name: Raise the catalogue version
+
+on:
+  push:
+    branches: [main]
+    paths: [catalog.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-version
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Raise the version
+        id: bump
+        run: |
+          python - <<'PY'
+          import os, re
+          text = open("catalog.json", encoding="utf-8").read()
+          match = re.search(r'^  "version": (\d+),$', text, re.M)
+          if not match:
+              raise SystemExit("catalog.json has no version line")
+          new = int(match.group(1)) + 1
+          text = text[:match.start(1)] + str(new) + text[match.end(1):]
+          open("catalog.json", "w", encoding="utf-8", newline="\n").write(text)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"version={new}\n")
+          PY
+
+      - name: Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Raise the catalogue version to ${{ steps.bump.outputs.version }}"
+          git push origin HEAD:main
