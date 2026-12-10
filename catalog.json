@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 6,
+  "version": 7,
   "models": [
     {
       "id": "8bitdo_ultimate_2c",
@@ -25,7 +25,7 @@
       "model": "Ultimate",
       "match": { "names": ["8bitdo ultimate"], "ids": [] },
       "colours": [
-        { "id": "ultimate_white", "revision": 1, "name": { "en": "White", "fr": "Blanc" }, "swatches": ["#F2F3F6", "#1B1B1F"], "image": "images/8bitdo/ultimate_white.webp", "author": "EmuMapper" }
+        { "id": "ultimate_white", "revision": 2, "name": { "en": "White", "fr": "Blanc" }, "swatches": ["#F2F3F6", "#1B1B1F"], "image": "images/8bitdo/ultimate_white.webp", "author": "EmuMapper" }
       ]
     },
     {
