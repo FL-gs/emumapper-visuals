@@ -72,7 +72,10 @@
   .theme button { border: 0; background: none; cursor: pointer; padding: 5px 14px; border-radius: 999px; font-size: 12.5px; color: var(--ink2); transition: .2s; }
   .stage.dark .theme button { color: var(--dark-ink3); }
   .theme button.on { background: var(--surface); color: var(--ink); }
-  .change { position: absolute; left: 16px; bottom: 16px; z-index: 2; border: 0; cursor: pointer; padding: 6px 14px; border-radius: 999px; font-size: 12.5px;
+  .picture-tools { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: flex; gap: 6px; }
+  .change.icon { padding: 6px 10px; display: grid; place-items: center; }
+  .change.icon svg { width: 15px; height: 15px; display: block; }
+  .change { border: 0; cursor: pointer; padding: 6px 14px; border-radius: 999px; font-size: 12.5px;
             background: rgba(0,0,0,.05); color: var(--ink2); }
   .change:hover { color: var(--ink); }
   .stage.dark .change { background: rgba(255,255,255,.08); color: var(--dark-ink3); }
@@ -188,7 +191,10 @@
       <div class="stage empty-state" id="stage">
         <div class="theme"><button data-theme="light" class="on">Light</button><button data-theme="dark">Dark</button></div>
         <div class="empty" id="empty"><div class="ring">+</div><b>Drop the picture here</b><span>or click to choose. PNG or WebP, background removed.</span></div>
-        <button class="change" id="change" hidden>Change picture</button>
+        <div class="picture-tools" id="pictureTools" hidden>
+          <button class="change" id="change">Change picture</button>
+          <button class="change icon" id="save" title="Download the picture as WebP, ready for the catalogue"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>
+        </div>
         <div class="float" id="float" hidden><canvas id="view"></canvas></div>
         <div class="pickbar" id="pickbar"></div>
         <div class="loupe" id="loupe"><span class="swatch"></span><span class="hexv"></span></div>
@@ -231,7 +237,7 @@ const params = new URLSearchParams(location.search);
 const pagesRepo = location.hostname.endsWith(".github.io")
   ? `${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}` : null;
 const REPO = params.get("repo") || pagesRepo || "FL-gs/emumapper-visuals";
-const TARGET_WIDTH = 800, MIN_WIDTH = 400;
+const TARGET_WIDTH = 800, MIN_WIDTH = 400, MAX_KB = 400;
 
 let catalogue = { models: [] }, frenchOf = {}, englishOf = {};
 const touched = new Set();
@@ -319,7 +325,7 @@ function note(id, text, kind = "") { const n = $(id); n.textContent = text; n.cl
 
 function draw() {
   const has = !!picture;
-  $("empty").hidden = has; $("float").hidden = !has; $("change").hidden = !has;
+  $("empty").hidden = has; $("float").hidden = !has; $("pictureTools").hidden = !has;
   $("stage").classList.toggle("empty-state", !has);
   if (has) { const v = $("view"); v.width = picture.width; v.height = picture.height; v.getContext("2d").drawImage(picture, 0, 0); }
   $("colourBox").classList.toggle("muted", !has);
@@ -568,6 +574,27 @@ async function copyPicture() {
   update();
 }
 
+async function savePicture() {
+  if (!picture) return;
+  const r = check();
+  const name = r.model && r.names ? `${slug(r.model)}_${slug(r.names.en)}` : "controller";
+  let blob = null;
+  for (const quality of [0.90, 0.82, 0.74, 0.66]) {
+    blob = await new Promise(done => picture.toBlob(done, "image/webp", quality));
+    if (!blob || blob.type !== "image/webp" || blob.size <= MAX_KB * 1024) break;
+  }
+  const webp = blob && blob.type === "image/webp";
+  if (!webp) blob = await new Promise(done => picture.toBlob(done, "image/png"));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${name}.${webp ? "webp" : "png"}`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  note("pictureNote", webp
+    ? `Saved ${a.download}, ${picture.width} × ${picture.height} px, ${Math.round(blob.size / 1024)} KB.`
+    : `This browser cannot make WebP, so ${a.download} was saved as PNG.`, webp ? "ok" : "warn");
+}
+
 function send() {
   const r = update();
   if (r.problems.length || r.missing.length) return;
@@ -586,6 +613,7 @@ function send() {
 const choose = () => $("file").click();
 $("stage").addEventListener("click", e => { if (!picture && !e.target.closest(".theme")) choose(); });
 $("change").onclick = e => { e.stopPropagation(); choose(); };
+$("save").onclick = e => { e.stopPropagation(); savePicture(); };
 $("file").onchange = e => { readPicture(e.target.files[0]); e.target.value = ""; };
 
 let dragDepth = 0;
