@@ -181,10 +181,6 @@
           <input type="text" id="ids" placeholder="2dc8:301b" autocomplete="off">
           <div class="note" id="idsNote"></div>
         </div>
-        <div class="row">
-          <label class="label" for="source">Where the picture comes from</label>
-          <input type="text" id="source" placeholder='A link, or "my photo"' autocomplete="off">
-        </div>
       </div>
     </div>
 
@@ -580,7 +576,7 @@ function send() {
     title: `[Visual] ${r.brand} ${r.model} ${r.names.en}`,
     brand: r.brand, model: r.model, colour: tidy($("colour").value),
     "android-name": tidy($("android").value), "controller-id": tidy($("ids").value),
-    source: tidy($("source").value), swatches: swatch.join(" "),
+    swatches: swatch.join(" "),
   });
   window.open(`https://github.com/${REPO}/issues/new?${q}`, "_blank");
 }
@@ -603,7 +599,7 @@ document.addEventListener("paste", e => {
   if (item) readPicture(item.getAsFile());
 });
 
-for (const id of ["brand", "model", "colour", "android", "ids", "source"]) $(id).addEventListener("input", update);
+for (const id of ["brand", "model", "colour", "android", "ids"]) $(id).addEventListener("input", update);
 for (const id of ["brand", "model", "colour"]) $(id).addEventListener("blur", () => { touched.add(id); update(); });
 $("brand").addEventListener("change", () => {
   const known = catalogue.models.find(m => tidy(m.brand).toLowerCase() === tidy($("brand").value).toLowerCase());

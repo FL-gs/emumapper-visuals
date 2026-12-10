@@ -269,7 +269,7 @@ def dump(catalogue):
     return "\n".join(lines)
 
 
-def add_to_catalogue(catalogue, brand, model_name, colour, android_name, ids, author, source, swatch):
+def add_to_catalogue(catalogue, brand, model_name, colour, android_name, ids, author, swatch):
     models = catalogue["models"]
     known_brand = next((m["brand"] for m in models if tidy(m["brand"]).lower() == brand.lower()), None)
     if known_brand:
@@ -305,8 +305,6 @@ def add_to_catalogue(catalogue, brand, model_name, colour, android_name, ids, au
         "image": image_path,
         "author": author,
     }
-    if source:
-        entry["source"] = source
 
     used_names = {n for m in models for n in m.get("match", {}).get("names", [])}
     used_ids = {i for m in models for i in m.get("match", {}).get("ids", [])}
@@ -366,7 +364,6 @@ def main():
         colour = tidy(field(form, "Colour"))
         android_name = tidy(field(form, "Name shown in EmuMapper", required=False))
         ids = device_ids(field(form, "Controller id", required=False))
-        source = tidy(field(form, "Where the picture comes from", required=False))
         chosen = re.findall(r"#[0-9a-fA-F]{6}", field(form, "Swatches", required=False))
 
         if args.image:
@@ -379,7 +376,7 @@ def main():
         with open(CATALOGUE, encoding="utf-8") as f:
             catalogue = json.load(f)
         entry, model_id, new_model, brand, model_name = add_to_catalogue(
-            catalogue, brand, model_name, colour, android_name, ids, author, source, swatch)
+            catalogue, brand, model_name, colour, android_name, ids, author, swatch)
     except Problem as problem:
         with open(os.path.join(args.out, "comment.md"), "w", encoding="utf-8") as f:
             f.write(f"Something needs fixing before this visual can be added:\n\n{problem}\n\n"
@@ -406,7 +403,6 @@ def main():
             f"| Swatches | {swatch_cell(entry['swatches'])} |\n"
             f"| Picture | `{entry['image']}` ({len(webp) // 1024} KB, {image.width}×{image.height}) |\n"
             f"| Author | @{author} |\n"
-            + (f"| Source | {source} |\n" if source else "")
         )
     with open(os.path.join(args.out, "result.json"), "w", encoding="utf-8") as f:
         json.dump({"colour": entry["id"], "model": model_id, "new_model": new_model}, f)

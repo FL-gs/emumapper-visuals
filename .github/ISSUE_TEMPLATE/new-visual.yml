@@ -48,11 +48,6 @@ body:
       description: Optional. Vendor and product numbers, like 2dc8:301b.
       placeholder: "e.g. 2dc8:301b"
   - type: input
-    id: source
-    attributes:
-      label: Where the picture comes from
-      description: Optional. A link, or "my photo".
-  - type: input
     id: swatches
     attributes:
       label: Swatches
