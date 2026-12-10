@@ -1,25 +1,29 @@
 name: Refresh the visual preview
 
 on:
-  pull_request_target:
-    types: [synchronize]
-    branches: [main]
+  workflow_run:
+    workflows: [Check visuals]
+    types: [completed]
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: refresh-${{ github.head_ref }}
+  group: refresh-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 
 jobs:
   refresh:
-    if: startsWith(github.head_ref, 'visual/issue-') && github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      startsWith(github.event.workflow_run.head_branch, 'visual/issue-') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      BRANCH: ${{ github.head_ref }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,8 +41,8 @@ jobs:
           echo "OUT=$RUNNER_TEMP/refresh" >> "$GITHUB_ENV"
           echo "ISSUE=${BRANCH#visual/issue-}" >> "$GITHUB_ENV"
           git show origin/main:catalog.json > "$RUNNER_TEMP/base.json"
-          git fetch origin "$BRANCH"
-          git checkout FETCH_HEAD -- catalog.json images
+          git fetch origin "$HEAD_SHA"
+          git checkout "$HEAD_SHA" -- catalog.json images
 
       - name: Draw the preview again
         id: draw
