@@ -124,6 +124,16 @@
       "colours": [
         { "id": "switch_pro_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#3E4245", "#82888C"], "image": "images/nintendo/switch_pro_black.webp", "author": "FL-gs" }
       ]
+    },
+    {
+      "id": "8bitdo_ultimate_2c_bt",
+      "type": "controller",
+      "brand": "8BitDo",
+      "model": "Ultimate 2C BT",
+      "match": { "names": [], "ids": [] },
+      "colours": [
+        { "id": "ultimate_2c_bt_pink", "revision": 1, "name": { "en": "Pink", "fr": "Rose" }, "swatches": ["#CF718C", "#702D43"], "image": "images/8bitdo/ultimate_2c_bt_pink.webp", "author": "FL-gs" }
+      ]
     }
   ]
 }
