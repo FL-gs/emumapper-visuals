@@ -4,7 +4,7 @@ Controller and console pictures used by [EmuMapper](https://github.com/FL-gs/Emu
 
 EmuMapper reads `catalog.json`, finds the model of each controller that connects, and downloads its picture the first time it is needed. Pictures are then kept on the device, so they still show offline.
 
-Anyone can add a controller or a new colour with [the form](../../issues/new?template=new-visual.yml), or by hand: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Anyone can add a controller or a new colour. The easiest way is the **[helper tool](https://fl-gs.github.io/emumapper-visuals/)**: it prepares the picture, shows how it looks in the app, and fills in [the form](../../issues/new?template=new-visual.yml) for you. It can also be done by hand: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it is organised
 
@@ -15,6 +15,8 @@ scripts/validate.py       checks the catalogue and the pictures
 scripts/from_issue.py     turns the form into a picture and a catalogue entry
 scripts/colours.json      colour names in English and French
 ```
+
+`version` at the top of `catalog.json` is raised automatically after every change merged into `main`, so EmuMapper knows which catalogue is the newest. Leave it as it is.
 
 A **model** is one controller or console (8BitDo Ultimate 2C). Each model has one or more **colours**, and each colour has one picture.
 

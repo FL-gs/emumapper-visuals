@@ -5,6 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
+        **Easiest: use the [helper tool](https://fl-gs.github.io/emumapper-visuals/)**. It prepares your picture, shows how it looks in EmuMapper and fills this in for you.
+
         Fill this in and drop your picture: the rest is done for you, and a pull request is opened for review.
         The background must be removed (transparent PNG or WebP), with the controller seen from the front.
   - type: input

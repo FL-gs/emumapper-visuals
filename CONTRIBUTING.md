@@ -2,11 +2,15 @@
 
 Thanks for helping.
 
-## The easy way: the form
+## The easy way: the helper tool
 
-1. Open [a new issue with the **New controller picture** form](../../issues/new?template=new-visual.yml).
-2. Fill in the brand, the model and the colour, and drop your picture (PNG or WebP, background removed).
-3. Send it. The picture is converted, named, its colours and translations are found, and a pull request is opened for review. If something is wrong, a comment on your issue says what to fix.
+1. Open the **[helper tool](https://fl-gs.github.io/emumapper-visuals/)** and drop your picture (PNG or WebP, background removed).
+2. Fill in the brand, the model and the colour, and check the colour dots.
+3. Copy the picture, open the form: everything is filled in. Paste the picture in it and send it.
+
+The form can also be used on its own: [a new issue with the **New controller picture** form](../../issues/new?template=new-visual.yml).
+
+After sending, the picture is converted, named, its colours and translations are found, and a pull request is opened for review. If something is wrong, a comment on your issue says what to fix.
 
 ## By hand, with a pull request
 
@@ -17,7 +21,7 @@ For people used to GitHub. A pull request changes `catalog.json` and adds one pi
 - **WebP**, **transparent background**
 - Controller seen **from the front**, centred, with little empty space around it
 - **500 to 1200 px wide** (800 px is ideal), **400 KB at most**
-- An official product picture is fine: cut the controller out so the background is transparent. Note where it comes from in `source`.
+- An official product picture is fine: cut the controller out so the background is transparent.
 
 Save it as `images/<brand>/<model>_<colour>.webp`, all lowercase with `_` instead of spaces, for example `images/8bitdo/ultimate_2c_mint.webp`.
 
