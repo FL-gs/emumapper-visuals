@@ -132,7 +132,7 @@
       "model": "Ultimate 2C BT",
       "match": { "names": [], "ids": [] },
       "colours": [
-        { "id": "ultimate_2c_bt_pink", "revision": 1, "name": { "en": "Pink", "fr": "Rose" }, "swatches": ["#CF718C", "#d64180"], "image": "images/8bitdo/ultimate_2c_bt_pink.webp", "author": "FL-gs" }
+        { "id": "ultimate_2c_bt_pink", "revision": 1, "name": { "en": "Pink", "fr": "Rose" }, "swatches": ["#CF718C", "#4fd641"], "image": "images/8bitdo/ultimate_2c_bt_pink.webp", "author": "FL-gs" }
       ]
     }
   ]
