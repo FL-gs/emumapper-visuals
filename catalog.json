@@ -96,7 +96,8 @@
       "model": "Odin 3",
       "match": { "device": { "manufacturer": "ayn", "models": ["odin3", "odin 3"] } },
       "colours": [
-        { "id": "odin_3_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/ayn/odin_3_black.webp", "author": "EmuMapper" }
+        { "id": "odin_3_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/ayn/odin_3_black.webp", "author": "EmuMapper" },
+        { "id": "odin_3_white", "revision": 1, "name": { "en": "White", "fr": "Blanc" }, "swatches": ["#FFFFFF", "#FFFFFF"], "image": "images/ayn/odin_3_white.webp", "author": "FL-gs" }
       ]
     },
     {
