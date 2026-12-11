@@ -1,6 +1,6 @@
 # EmuMapper visuals
 
-Controller and console pictures used by [EmuMapper](https://github.com/FL-gs/EmuMapper).
+Controller and console pictures used by EmuMapper.
 
 EmuMapper reads `catalog.json`, finds the model of each controller that connects, and downloads its picture the first time it is needed. Pictures are then kept on the device, so they still show offline.
 
@@ -10,6 +10,7 @@ Anyone can add a controller or a new colour. The easiest way is the **[helper to
 
 ```
 catalog.json              list of models and their colours
+app-version.json          latest EmuMapper version and where to get it
 images/<brand>/<name>.webp
 scripts/validate.py       checks the catalogue and the pictures
 scripts/from_issue.py     turns the form into a picture and a catalogue entry
