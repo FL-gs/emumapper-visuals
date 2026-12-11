@@ -7,7 +7,7 @@
       "type": "controller",
       "brand": "8BitDo",
       "model": "Ultimate 2C",
-      "match": { "names": ["8bitdo ultimate 2c"], "ids": ["2dc8:301b"] },
+      "match": { "names": ["8bitdo ultimate 2c"], "ids": ["2dc8:301b", "2dc8:310a"] },
       "defaultColour": "ultimate_2c_mint",
       "colours": [
         { "id": "ultimate_2c_midnight", "revision": 2, "name": { "en": "Midnight blue", "fr": "Bleu nuit" }, "swatches": ["#55658F", "#1F3A70"], "image": "images/8bitdo/ultimate_2c_midnight.webp", "author": "EmuMapper" },
@@ -22,7 +22,7 @@
       "type": "controller",
       "brand": "8BitDo",
       "model": "Ultimate",
-      "match": { "names": ["8bitdo ultimate"], "ids": [] },
+      "match": { "names": ["8bitdo ultimate"], "ids": ["2dc8:3012", "2dc8:3013"] },
       "colours": [
         { "id": "ultimate_white", "revision": 2, "name": { "en": "White", "fr": "Blanc" }, "swatches": ["#F2F3F6", "#1B1B1F"], "image": "images/8bitdo/ultimate_white.webp", "author": "EmuMapper" }
       ]
@@ -32,7 +32,7 @@
       "type": "controller",
       "brand": "8BitDo",
       "model": "SN30 Pro",
-      "match": { "names": ["8bitdo sn30 pro"], "ids": [] },
+      "match": { "names": ["8bitdo sn30 pro"], "ids": ["2dc8:6001", "2dc8:6101"] },
       "colours": [
         { "id": "sn30_pro_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#4A4A4E", "#58D66F"], "image": "images/8bitdo/sn30_pro_black.webp", "author": "EmuMapper" }
       ]
@@ -62,7 +62,7 @@
       "type": "controller",
       "brand": "Xbox",
       "model": "Elite Series 2",
-      "match": { "names": ["xbox"], "ids": [] },
+      "match": { "names": ["xbox"], "ids": ["045e:0b00", "045e:0b22"] },
       "colours": [
         { "id": "elite_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#2B2D32", "#B5BAC2"], "image": "images/xbox/elite_series_2_black.webp", "author": "EmuMapper" }
       ]
@@ -72,7 +72,7 @@
       "type": "controller",
       "brand": "PlayStation",
       "model": "DualSense",
-      "match": { "names": ["dualsense"], "ids": [] },
+      "match": { "names": ["dualsense"], "ids": ["054c:0ce6"] },
       "colours": [
         { "id": "dualsense_white", "revision": 1, "name": { "en": "White", "fr": "Blanc" }, "swatches": ["#EEF0F6", "#1C2030"], "image": "images/playstation/dualsense_white.webp", "author": "EmuMapper" }
       ]
