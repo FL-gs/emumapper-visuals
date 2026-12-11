@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 10,
+  "version": 11,
   "models": [
     {
       "id": "8bitdo_ultimate_2c",
@@ -85,6 +85,7 @@
       "match": { "device": { "manufacturer": "ayn", "models": ["odin2 portal"] }, "builtIn": [{ "id": "2020:0112", "name": "Xbox Wireless Controller" }, { "id": "2020:0111", "name": "Odin Controller" }] },
       "colours": [
         { "id": "odin_2_portal_black", "revision": 1, "name": { "en": "Black", "fr": "Noir" }, "swatches": ["#1C1C1E", "#6E6E73"], "image": "images/ayn/odin_2_portal_black.webp", "author": "EmuMapper" },
+        { "id": "odin_2_portal_white", "revision": 1, "name": { "en": "White", "fr": "Blanc" }, "swatches": ["#E3E3E3", "#E3E3E3"], "image": "images/ayn/odin_2_portal_white.webp", "author": "FL-gs" },
         { "id": "odin_2_portal_indigo", "revision": 1, "name": { "en": "Indigo", "fr": "Indigo" }, "swatches": ["#505B9D", "#505B9D"], "image": "images/ayn/odin_2_portal_indigo.webp", "author": "FL-gs" }
       ]
     },
