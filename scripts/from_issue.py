@@ -122,7 +122,7 @@ def prepare(data):
     border = [alpha.getpixel((x, y)) for x in range(0, width, 4) for y in (0, height - 1)] + \
              [alpha.getpixel((x, y)) for y in range(0, height, 4) for x in (0, width - 1)]
     clear = sum(1 for a in border if a < 16) / len(border)
-    if clear < 0.6:
+    if clear < 0.25:
         raise Problem("The background is not removed: the edges of the picture must be transparent. "
                       "Cut the controller out and save it as PNG or WebP.")
 

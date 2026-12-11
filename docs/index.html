@@ -296,7 +296,7 @@ function prepare(img) {
   let clear = 0, total = 0;
   for (let px = 0; px < width; px += 4) for (const py of [0, height - 1]) { total++; if (a(px, py) < 16) clear++; }
   for (let py = 0; py < height; py += 4) for (const px of [0, width - 1]) { total++; if (a(px, py) < 16) clear++; }
-  if (clear / total < 0.6) return refuse("The background is still there. Remove it first (remove.bg does it for free), then save as PNG.");
+  if (clear / total < 0.25) return refuse("The background is still there. Remove it first (remove.bg does it for free), then save as PNG.");
 
   let left = width, top = height, right = -1, bottom = -1;
   for (let py = 0; py < height; py++) for (let px = 0; px < width; px++) {
