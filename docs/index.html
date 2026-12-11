@@ -263,7 +263,7 @@ async function loadData() {
   frenchOf = await fetchFirst(local ? ["../scripts/colours.json", raw + "scripts/colours.json"] : [raw + "scripts/colours.json"]) || {};
   englishOf = {};
   for (const [en, fr] of Object.entries(frenchOf)) if (!(fr.toLowerCase() in englishOf)) englishOf[fr.toLowerCase()] = en;
-  const brands = [...new Set(catalogue.models.filter(m => m.type === "controller").map(m => m.brand))];
+  const brands = [...new Set(catalogue.models.map(m => m.brand))];
   $("brands").innerHTML = brands.map(b => `<option value="${esc(b)}">`).join("");
   update();
 }
@@ -463,9 +463,9 @@ function check() {
 
   const knownBrand = models.find(m => tidy(m.brand).toLowerCase() === brandIn.toLowerCase());
   const brand = knownBrand ? knownBrand.brand : brandIn;
-  const existing = models.find(m => m.type === "controller" && tidy(m.brand).toLowerCase() === brand.toLowerCase()
+  const existing = models.find(m => tidy(m.brand).toLowerCase() === brand.toLowerCase()
     && tidy(m.model).toLowerCase() === modelIn.toLowerCase());
-  $("models").innerHTML = models.filter(m => m.type === "controller" && tidy(m.brand).toLowerCase() === brand.toLowerCase())
+  $("models").innerHTML = models.filter(m => tidy(m.brand).toLowerCase() === brand.toLowerCase())
     .map(m => `<option value="${esc(m.model)}">`).join("");
 
   for (const [id, v] of [["brand", brandIn], ["model", modelIn], ["colour", colour]])
@@ -493,7 +493,9 @@ function check() {
     for (const i of (m.match && m.match.ids) || []) usedIds.set(i, m);
   }
   const owner = usedNames.get(androidName);
-  if (!androidName) note("androidNote", 'The name under "Player 1" when the controller is on.');
+  const isConsole = existing && existing.type === "console";
+  if (isConsole) note("androidNote", "Not needed for a console.");
+  else if (!androidName) note("androidNote", 'The name under "Player 1" when the controller is on.');
   else if (owner && owner !== existing) {
     if (existing) note("androidNote", `Already used by ${owner.brand} ${owner.model}, so it will be left out.`, "warn");
     else {
@@ -504,7 +506,8 @@ function check() {
 
   const idText = tidy($("ids").value);
   const taken = ids.map(i => [i, usedIds.get(i)]).filter(([, m]) => m && m !== existing);
-  if (!idText) note("idsNote", "");
+  if (isConsole) note("idsNote", "Not needed for a console.");
+  else if (!idText) note("idsNote", "");
   else if (!ids.length) { note("idsNote", "Not a controller id. It looks like 2dc8:301b.", "bad"); problems.push("The controller id is not valid."); }
   else if (taken.length && !existing) {
     note("idsNote", `${taken[0][0]} is already used by ${taken[0][1].brand} ${taken[0][1].model}. Leave it empty.`, "bad");

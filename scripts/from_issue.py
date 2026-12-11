@@ -278,8 +278,7 @@ def add_to_catalogue(catalogue, brand, model_name, colour, android_name, ids, au
     if known_brand:
         brand = known_brand
     existing = next((m for m in models
-                     if m.get("type") == "controller"
-                     and tidy(m["brand"]).lower() == brand.lower()
+                     if tidy(m["brand"]).lower() == brand.lower()
                      and tidy(m["model"]).lower() == model_name.lower()), None)
 
     brand_slug = slug(existing["brand"] if existing else brand)
@@ -314,12 +313,13 @@ def add_to_catalogue(catalogue, brand, model_name, colour, android_name, ids, au
     name_key = android_name.lower()
 
     if existing:
-        match = existing.setdefault("match", {"names": [], "ids": []})
-        if name_key and name_key not in used_names:
-            match.setdefault("names", []).append(name_key)
-        for device_id in ids:
-            if device_id not in used_ids:
-                match.setdefault("ids", []).append(device_id)
+        if existing.get("type") == "controller":
+            match = existing.setdefault("match", {"names": [], "ids": []})
+            if name_key and name_key not in used_names:
+                match.setdefault("names", []).append(name_key)
+            for device_id in ids:
+                if device_id not in used_ids:
+                    match.setdefault("ids", []).append(device_id)
         existing["colours"].append(entry)
         model_id = existing["id"]
         new_model = False
